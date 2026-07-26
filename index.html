@@ -80,7 +80,7 @@
 
   .index{border-top:1px solid var(--line);}
   .row{
-    display:grid;grid-template-columns:70px 1fr 1fr 90px;gap:24px;align-items:center;
+    display:grid;grid-template-columns:70px 1fr 1fr 56px;gap:24px;align-items:center;
     padding:26px 4px;border-bottom:1px solid var(--line);transition:background .2s;
   }
   .row:hover,.row:focus-within{background:var(--paper);}
@@ -92,23 +92,24 @@
   .row .col-meta{color:var(--muted);font-size:.9rem;}
   .row .col-meta em{display:block;font-style:italic;color:var(--ink);margin-bottom:2px;}
   .row .thumb{
-    width:90px;aspect-ratio:16/10;background:var(--line);overflow:hidden;position:relative;border-radius:2px;
+    width:56px;aspect-ratio:9/16;background:var(--line);overflow:hidden;position:relative;border-radius:2px;
+    justify-self:end;
   }
   .row .thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);
     transition:filter .3s;}
   .row:hover .thumb img,.row:focus-within .thumb img{filter:grayscale(0) contrast(1.05);}
   .row .thumb .ig{
-    display:flex;align-items:center;justify-content:center;height:100%;
-    font-family:'IBM Plex Mono',monospace;font-size:.55rem;color:var(--muted);text-align:center;line-height:1.3;
+    display:flex;align-items:center;justify-content:center;height:100%;padding:4px;
+    font-family:'IBM Plex Mono',monospace;font-size:.52rem;color:var(--muted);text-align:center;line-height:1.25;
   }
   .arrow{position:absolute;bottom:6px;right:6px;font-size:.7rem;color:var(--paper);opacity:0;transition:.2s;}
 
   @media (max-width:760px){
-    .row{grid-template-columns:40px 1fr;grid-template-areas:"num title" ". meta" "thumb thumb";}
+    .row{grid-template-columns:32px 1fr 60px;grid-template-areas:"num title thumb" ". meta thumb";row-gap:4px;}
     .row .num{grid-area:num;}
     .row .col-title{grid-area:title;}
     .row .col-meta{grid-area:meta;}
-    .row .thumb{grid-area:thumb;width:100%;margin-top:12px;}
+    .row .thumb{grid-area:thumb;width:60px;aspect-ratio:9/16;justify-self:end;align-self:center;}
     .navlinks{display:none;}
   }
 
@@ -197,35 +198,35 @@
       <span class="num">03</span>
       <div class="col-title"><span>Event</span><h3>Fiorenzato at World of Coffee Bangkok 2026</h3></div>
       <div class="col-meta"><em>Bluekoff</em>Director, Videographer & Editor</div>
-      <div class="thumb"><div class="ig">VIEW ON<br>INSTAGRAM ↗</div></div>
+      <div class="thumb"><div class="ig">IG<br>↗</div></div>
     </a>
 
     <a class="row" data-cat="event" href="https://www.instagram.com/reel/DYJ_3TzBpmp/" target="_blank" rel="noopener">
       <span class="num">04</span>
       <div class="col-title"><span>Event</span><h3>La Marzocco Presents "Crush the Rush"</h3></div>
       <div class="col-meta"><em>Bluekoff</em>Director, Videographer & Editor</div>
-      <div class="thumb"><div class="ig">VIEW ON<br>INSTAGRAM ↗</div></div>
+      <div class="thumb"><div class="ig">IG<br>↗</div></div>
     </a>
 
     <a class="row" data-cat="jewellery" href="https://www.instagram.com/p/DY2gmpCKwFb/" target="_blank" rel="noopener">
       <span class="num">05</span>
       <div class="col-title"><span>Jewellery Video</span><h3>The Modern Heirlooms Collection</h3></div>
       <div class="col-meta"><em>Vianne Jewellery</em>Videographer & Editor</div>
-      <div class="thumb"><div class="ig">VIEW ON<br>INSTAGRAM ↗</div></div>
+      <div class="thumb"><div class="ig">IG<br>↗</div></div>
     </a>
 
     <a class="row" data-cat="jewellery" href="https://www.instagram.com/reel/DZxufTZq8nE/" target="_blank" rel="noopener">
       <span class="num">06</span>
       <div class="col-title"><span>Jewellery Video</span><h3>Blue Sapphire Engagement Rings</h3></div>
       <div class="col-meta"><em>Vianne Jewellery</em>Videographer & Editor</div>
-      <div class="thumb"><div class="ig">VIEW ON<br>INSTAGRAM ↗</div></div>
+      <div class="thumb"><div class="ig">IG<br>↗</div></div>
     </a>
 
     <a class="row" data-cat="photography" href="https://www.instagram.com/p/DNcTfapx_Qn/?img_index=4" target="_blank" rel="noopener">
       <span class="num">07</span>
       <div class="col-title"><span>Photography</span><h3>"OXYGEN" — Cover Art & BTS</h3></div>
       <div class="col-meta"><em>KJ, D Gerarrd — Spotify Single</em>Photographer</div>
-      <div class="thumb"><div class="ig">VIEW ON<br>INSTAGRAM ↗</div></div>
+      <div class="thumb"><div class="ig">IG<br>↗</div></div>
     </a>
 
   </div>
