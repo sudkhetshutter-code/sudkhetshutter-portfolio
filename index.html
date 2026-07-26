@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sudkhetshutter — Cinematographer & Video Producer, Bangkok</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f4ef;
+    --paper:#fffdf9;
+    --ink:#17181c;
+    --muted:#71716c;
+    --line:#dedad0;
+    --accent:#33415c;
+    --accent-soft:rgba(51,65,92,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Space Grotesk',sans-serif;
+    line-height:1.6;
+  }
+  a{color:inherit;text-decoration:none;}
+  .serif{font-family:'Newsreader',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);
+  }
+
+  header{
+    position:sticky;top:0;z-index:50;background:rgba(246,244,239,.9);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  nav{max-width:1220px;margin:0 auto;padding:20px 32px;display:flex;justify-content:space-between;align-items:center;}
+  .brand{font-family:'Newsreader',serif;font-style:italic;font-size:1.2rem;}
+  .navlinks{display:flex;gap:30px;font-family:'IBM Plex Mono',monospace;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;}
+  .navlinks a{color:var(--muted);transition:color .2s;border-bottom:1px solid transparent;padding-bottom:2px;}
+  .navlinks a:hover,.navlinks a:focus-visible{color:var(--ink);border-color:var(--accent);}
+
+  .hero{max-width:1220px;margin:0 auto;padding:9vh 32px 10vh;position:relative;}
+  .hero-top{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;
+    font-size:.72rem;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-bottom:6vh;}
+  .hero-top div{text-align:right;}
+  .hero-top div:first-child{text-align:left;}
+  .hero h1{
+    font-family:'Newsreader',serif;font-weight:500;font-style:italic;
+    font-size:clamp(2.6rem,9vw,6.4rem);line-height:.95;letter-spacing:-.01em;text-align:center;
+  }
+  .hero-sub{
+    max-width:640px;margin:5vh auto 0;text-align:center;color:var(--muted);font-size:1.05rem;
+  }
+  .hero-sub strong{color:var(--ink);font-weight:600;}
+  .hero-cta{display:flex;justify-content:center;margin-top:44px;}
+  .hero-cta a{
+    font-family:'IBM Plex Mono',monospace;font-size:.75rem;letter-spacing:.08em;
+    border:1px solid var(--ink);padding:13px 26px;transition:.2s;
+  }
+  .hero-cta a:hover,.hero-cta a:focus-visible{background:var(--ink);color:var(--paper);}
+
+  section{max-width:1220px;margin:0 auto;padding:80px 32px;}
+  .section-head{display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:10px;}
+  .section-head h2{font-family:'Newsreader',serif;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:500;}
+
+  .filters{display:flex;flex-wrap:wrap;gap:0;margin:26px 0 10px;}
+  .filter-btn{
+    font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
+    padding:10px 18px;border:1px solid var(--line);border-right:none;color:var(--muted);
+    background:transparent;cursor:pointer;transition:.2s;
+  }
+  .filter-btn:last-child{border-right:1px solid var(--line);}
+  .filter-btn:hover,.filter-btn:focus-visible{color:var(--ink);}
+  .filter-btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+  .index{border-top:1px solid var(--line);}
+  .row{
+    display:grid;grid-template-columns:70px 1fr 1fr 90px;gap:24px;align-items:center;
+    padding:26px 4px;border-bottom:1px solid var(--line);transition:background .2s;
+  }
+  .row:hover,.row:focus-within{background:var(--paper);}
+  .row .num{font-family:'Newsreader',serif;font-size:1.9rem;color:var(--line);font-weight:500;}
+  .row:hover .num,.row:focus-within .num{color:var(--accent);}
+  .row .col-title h3{font-size:1.02rem;font-weight:600;margin-bottom:5px;}
+  .row .col-title span{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--accent);}
+  .row .col-meta{color:var(--muted);font-size:.9rem;}
+  .row .col-meta em{display:block;font-style:italic;color:var(--ink);margin-bottom:2px;}
+  .row .thumb{
+    width:90px;aspect-ratio:16/10;background:var(--line);overflow:hidden;position:relative;border-radius:2px;
+  }
+  .row .thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);
+    transition:filter .3s;}
+  .row:hover .thumb img,.row:focus-within .thumb img{filter:grayscale(0) contrast(1.05);}
+  .row .thumb .ig{
+    display:flex;align-items:center;justify-content:center;height:100%;
+    font-family:'IBM Plex Mono',monospace;font-size:.55rem;color:var(--muted);text-align:center;line-height:1.3;
+  }
+  .arrow{position:absolute;bottom:6px;right:6px;font-size:.7rem;color:var(--paper);opacity:0;transition:.2s;}
+
+  @media (max-width:760px){
+    .row{grid-template-columns:40px 1fr;grid-template-areas:"num title" ". meta" "thumb thumb";}
+    .row .num{grid-area:num;}
+    .row .col-title{grid-area:title;}
+    .row .col-meta{grid-area:meta;}
+    .row .thumb{grid-area:thumb;width:100%;margin-top:12px;}
+    .navlinks{display:none;}
+  }
+
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;}
+  .about-grid p{color:var(--muted);margin-bottom:16px;font-size:1rem;max-width:52ch;}
+  .kit{border-top:1px solid var(--line);}
+  .kit-row{display:flex;justify-content:space-between;padding:16px 2px;border-bottom:1px solid var(--line);
+    font-size:.92rem;}
+  .kit-row .k{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--muted);}
+  .kit-row .v{text-align:right;}
+
+  .contact{padding:100px 32px;text-align:center;border-top:1px solid var(--line);}
+  .contact .eyebrow{display:block;margin-bottom:20px;}
+  .contact h2{font-family:'Newsreader',serif;font-style:italic;font-weight:500;
+    font-size:clamp(2.2rem,6vw,4.2rem);margin-bottom:24px;}
+  .contact p{color:var(--muted);max-width:46ch;margin:0 auto 34px;}
+  .contact .email{font-family:'IBM Plex Mono',monospace;font-size:1rem;border-bottom:1px solid var(--ink);
+    padding-bottom:4px;}
+  .contact .email:hover,.contact .email:focus-visible{color:var(--accent);border-color:var(--accent);}
+  .socials{margin-top:36px;display:flex;gap:26px;justify-content:center;font-family:'IBM Plex Mono',monospace;
+    font-size:.75rem;letter-spacing:.05em;color:var(--muted);}
+  .socials a:hover,.socials a:focus-visible{color:var(--ink);}
+
+  footer{text-align:center;padding:28px;font-family:'IBM Plex Mono',monospace;font-size:.68rem;
+    letter-spacing:.05em;color:var(--muted);border-top:1px solid var(--line);}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="brand">sudkhetshutter</div>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-top">
+    <div>Freelance<br>Video Production</div>
+    <div>Bangkok, Thailand<br>Est. 2026 Index</div>
+  </div>
+  <h1>Sudkhetshutter</h1>
+  <p class="hero-sub">
+    <strong>sudkhetshutter</strong> — cinematographer, director, and editor for hire.
+    Advertising films, brand events, and product stories, shot and cut by the same person from first frame to final export.
+  </p>
+  <div class="hero-cta"><a href="#work">VIEW INDEX ↓</a></div>
+</section>
+
+<section id="work">
+  <div class="section-head">
+    <h2>Selected Work</h2>
+    <span class="eyebrow">01 — 07</span>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="advertising">Advertising</button>
+    <button class="filter-btn" data-filter="event">Event</button>
+    <button class="filter-btn" data-filter="jewellery">Jewellery</button>
+    <button class="filter-btn" data-filter="photography">Photography</button>
+  </div>
+
+  <div class="index" id="grid">
+
+    <a class="row" data-cat="advertising" href="https://www.youtube.com/watch?v=-zcC5_tM_Ak" target="_blank" rel="noopener">
+      <span class="num">01</span>
+      <div class="col-title"><span>Advertising</span><h3>Teaser: "Baan Phe Sing" (บ้านผีสิง)</h3></div>
+      <div class="col-meta"><em>Thai Red Cross Society</em>Main Cinematographer</div>
+      <div class="thumb"><img src="https://img.youtube.com/vi/-zcC5_tM_Ak/hqdefault.jpg" alt="" loading="lazy"></div>
+    </a>
+
+    <a class="row" data-cat="advertising" href="https://www.youtube.com/watch?v=AKo0tuLX5u4" target="_blank" rel="noopener">
+      <span class="num">02</span>
+      <div class="col-title"><span>Advertising</span><h3>3M Crystalline</h3></div>
+      <div class="col-meta"><em>SPMS-EST</em>Main Cinematographer</div>
+      <div class="thumb"><img src="https://img.youtube.com/vi/AKo0tuLX5u4/hqdefault.jpg" alt="" loading="lazy"></div>
+    </a>
+
+    <a class="row" data-cat="event" href="https://www.instagram.com/reel/DYEPdk3E_rQ/" target="_blank" rel="noopener">
+      <span class="num">03</span>
+      <div class="col-title"><span>Event</span><h3>Fiorenzato at World of Coffee Bangkok 2026</h3></div>
+      <div class="col-meta"><em>Bluekoff</em>Director, Videographer & Editor</div>
+      <div class="thumb"><div class="ig">VIEW ON<br>INSTAGRAM ↗</div></div>
+    </a>
+
+    <a class="row" data-cat="event" href="https://www.instagram.com/reel/DYJ_3TzBpmp/" target="_blank" rel="noopener">
+      <span class="num">04</span>
+      <div class="col-title"><span>Event</span><h3>La Marzocco Presents "Crush the Rush"</h3></div>
+      <div class="col-meta"><em>Bluekoff</em>Director, Videographer & Editor</div>
+      <div class="thumb"><div class="ig">VIEW ON<br>INSTAGRAM ↗</div></div>
+    </a>
+
+    <a class="row" data-cat="jewellery" href="https://www.instagram.com/p/DY2gmpCKwFb/" target="_blank" rel="noopener">
+      <span class="num">05</span>
+      <div class="col-title"><span>Jewellery Video</span><h3>The Modern Heirlooms Collection</h3></div>
+      <div class="col-meta"><em>Vianne Jewellery</em>Videographer & Editor</div>
+      <div class="thumb"><div class="ig">VIEW ON<br>INSTAGRAM ↗</div></div>
+    </a>
+
+    <a class="row" data-cat="jewellery" href="https://www.instagram.com/reel/DZxufTZq8nE/" target="_blank" rel="noopener">
+      <span class="num">06</span>
+      <div class="col-title"><span>Jewellery Video</span><h3>Blue Sapphire Engagement Rings</h3></div>
+      <div class="col-meta"><em>Vianne Jewellery</em>Videographer & Editor</div>
+      <div class="thumb"><div class="ig">VIEW ON<br>INSTAGRAM ↗</div></div>
+    </a>
+
+    <a class="row" data-cat="photography" href="https://www.instagram.com/p/DNcTfapx_Qn/?img_index=4" target="_blank" rel="noopener">
+      <span class="num">07</span>
+      <div class="col-title"><span>Photography</span><h3>"OXYGEN" — Cover Art & BTS</h3></div>
+      <div class="col-meta"><em>KJ, D Gerarrd — Spotify Single</em>Photographer</div>
+      <div class="thumb"><div class="ig">VIEW ON<br>INSTAGRAM ↗</div></div>
+    </a>
+
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-head"><h2>About</h2><span class="eyebrow">Bio & Kit</span></div>
+  <div class="about-grid" style="margin-top:34px;">
+    <div>
+      <p>Based in Bangkok, working across advertising, brand events, and product film — often solo or as a two-person crew, run-and-gun on real locations rather than a studio.</p>
+      <p>Day-to-day, that means directing, shooting, and cutting the same project — which keeps the footage and the edit talking to each other from the first shot list.</p>
+    </div>
+    <div class="kit">
+      <div class="kit-row"><span class="k">Camera</span><span class="v">Sony FX30 + 16–35mm ƒ/2.8</span></div>
+      <div class="kit-row"><span class="k">Audio</span><span class="v">DJI Mic Mini</span></div>
+      <div class="kit-row"><span class="k">Crew size</span><span class="v">1–2 person, run-and-gun</span></div>
+      <div class="kit-row"><span class="k">Roles covered</span><span class="v">Direct / Shoot / Edit</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact" style="max-width:100%;">
+  <span class="eyebrow">Get in touch</span>
+  <h2>Have a shoot<br>coming up?</h2>
+  <p>Advertising, events, product, or something that doesn't fit a category yet — send over the brief.</p>
+  <a class="email" href="mailto:REPLACE-WITH-YOUR-EMAIL@example.com">REPLACE-WITH-YOUR-EMAIL@example.com</a>
+  <div class="socials">
+    <a href="#" target="_blank" rel="noopener">Instagram</a>
+    <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+
+<footer>© 2026 SUDKHETSHUTTER — Bangkok, Thailand</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const rows = document.querySelectorAll('.row');
+  buttons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      buttons.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      rows.forEach(r=>{
+        r.style.display = (f==='all' || r.dataset.cat===f) ? 'grid' : 'none';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
